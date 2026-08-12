@@ -1,0 +1,50 @@
+# Pure-Python dependencies for PixelGPT.
+#
+# Packages needing system C libraries (pycairo, pygobject, manimpango, pygame,
+# opencv, numpy/scipy) live in environment.yml and are installed by conda.
+#
+# If you already have the Pango/cairo/GTK dev libraries installed system-wide,
+# you can skip conda and use this file alone in a plain venv, plus:
+#   pip install pycairo pygobject manimpango pygame opencv-python-headless numpy scipy
+#
+# Versions are ranges, not hard pins. The original repo pinned torch==1.12.1
+# and numpy<1.24, which is a large part of why it no longer installs.
+# Record the versions you actually tested in VERIFY.md.
+
+# --- Core ML ---
+# torch is intentionally NOT pinned here. Install it first, matched to your
+# CUDA version, following https://pytorch.org/get-started/locally/
+# e.g.  conda install pytorch torchvision pytorch-cuda=12.1 -c pytorch -c nvidia
+torchvision
+
+transformers>=4.36,<5
+datasets>=2.16
+tokenizers
+accelerate
+evaluate
+sentencepiece
+
+# --- Training / logging ---
+wandb
+tensorboard
+
+# --- Evaluation metrics ---
+seqeval
+
+# --- Data / text utilities ---
+bs4
+nltk
+spacy
+
+# --- Plotting, CLI, misc ---
+matplotlib
+fire
+pyyaml
+filelock
+requests
+
+# --- Optional, not installed by default ---------------------------------
+# flash-attn      # guarded by a try/except in modeling_ernie_pixel.py.
+#                 # Needs a CUDA toolchain and a long compile. Skip unless needed.
+# torch-xla       # guarded in trainer.py. TPU only.
+# submitit        # SLURM job submission. Only needed for cluster launches.

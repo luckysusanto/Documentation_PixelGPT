@@ -1,0 +1,47 @@
+# PixelGPT environment
+#
+# Conda handles packages that need system-level C libraries (cairo, Pango, GTK).
+# These are the ones that make pip installs fail on a clean machine.
+# Pure-Python packages are left to pip below.
+#
+# Create with:
+#   conda env create -f environment.yml
+#   conda activate pixelgpt
+#
+# STATUS: not yet verified end-to-end. See VERIFY.md for the checks to run.
+
+name: pixelgpt
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+
+  # --- Rendering stack (the reason this file exists) ---
+  # These pull in the underlying C libraries too, which is why conda is used
+  # here instead of pip. On pip, `manimpango` fails to build a wheel unless
+  # Pango dev headers are already present system-wide.
+  - pycairo
+  - pygobject
+  - manimpango
+  - pango
+  - cairo
+  - gobject-introspection
+  - fonttools
+
+  # --- Other packages with compiled components ---
+  - pygame
+  - numpy
+  - scipy
+  - pandas
+  - pyarrow
+  - scikit-learn
+  - opencv
+  - pillow
+
+  - pip
+
+  # --- Pure-Python: pip inside the conda env ---
+  - pip:
+    - -r requirements.txt
